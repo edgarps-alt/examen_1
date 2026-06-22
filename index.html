@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Relacionar Columnas - Lesiones Deportivas</title>
+
+<style>
+
+body{
+font-family:Arial,sans-serif;
+background:linear-gradient(135deg,#1e3a8a,#0f172a);
+color:white;
+padding:20px;
+}
+
+.container{
+max-width:1000px;
+margin:auto;
+background:rgba(255,255,255,.1);
+padding:25px;
+border-radius:20px;
+}
+
+h1{
+text-align:center;
+color:#facc15;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+background:white;
+color:black;
+margin-top:20px;
+}
+
+th{
+background:#2563eb;
+color:white;
+padding:10px;
+}
+
+td{
+padding:10px;
+border:1px solid #ddd;
+}
+
+select{
+width:100%;
+padding:8px;
+font-size:15px;
+}
+
+button{
+display:block;
+margin:25px auto;
+padding:15px 30px;
+font-size:18px;
+font-weight:bold;
+background:#22c55e;
+color:white;
+border:none;
+border-radius:10px;
+cursor:pointer;
+}
+
+button:hover{
+background:#16a34a;
+}
+
+#resultado{
+display:none;
+margin-top:20px;
+background:#111827;
+padding:20px;
+border-radius:15px;
+}
+
+.correcto{
+color:#22c55e;
+font-weight:bold;
+}
+
+.incorrecto{
+color:#ef4444;
+font-weight:bold;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🏥 Relaciona las Columnas: Lesiones Deportivas ⚽</h1>
+
+<p>
+Relaciona correctamente cada lesión con su descripción.
+Cada respuesta correcta vale <strong>3 puntos</strong>.
+</p>
+
+<table>
+
+<tr>
+<th>Lesión</th>
+<th>Descripción</th>
+</tr>
+
+<tr>
+<td>Esguince</td>
+<td>
+<select id="q1">
+<option value="">Selecciona...</option>
+<option value="a">Lesión de ligamentos</option>
+<option value="b">Rotura de hueso</option>
+<option value="c">Inflamación de tendones</option>
+<option value="d">Golpe sin herida</option>
+</select>
+</td>
+</tr>
+
+<tr>
+<td>Fractura</td>
+<td>
+<select id="q2">
+<option value="">Selecciona...</option>
+<option value="a">Contracción muscular</option>
+<option value="b">Rotura de hueso</option>
+<option value="c">Salida del hueso</option>
+<option value="d">Moretón</option>
+</select>
+</td>
+</tr>
+
+<tr>
+<td>Luxación</td>
+<td>
+<select id="q3">
+<option value="">Selecciona...</option>
+<option value="a">Golpe leve</option>
+<option value="b">Salida de un hueso de su articulación</option>
+<option value="c">Inflamación muscular</option>
+<option value="d">Deshidratación</option>
+</select>
+</td>
+</tr>
+
+<tr>
+<td>Contusión</td>
+<td>
+<select id="q4">
+<option value="">Selecciona...</option>
+<option value="a">Golpe sin herida abierta</option>
+<option value="b">Rotura de ligamento</option>
+<option value="c">Salida de articulación</option>
+<option value="d">Calambre</option>
+</select>
+</td>
+</tr>
+
+<tr>
+<td>Tendinitis</td>
+<td>
+<select id="q5">
+<option value="">Selecciona...</option>
+<option value="a">Inflamación de tendones</option>
+<option value="b">Fractura</option>
+<option value="c">Hematoma</option>
+<option value="d">Luxación</option>
+</select>
+</td>
+</tr>
+
+<tr>
+<td>Calambre</td>
+<td>
+<select id="q6">
+<option value="">Selecciona...</option>
+<option value="a">Rotura ósea</option>
+<option value="b">Contracción involuntaria del músculo</option>
+<option value="c">Lesión articular</option>
+<option value="d">Inflamación</option>
+</select>
+</td>
+</tr>
+
+<tr>
+<td>Desgarro</td>
+<td>
+<select id="q7">
+<option value="">Selecciona...</option>
+<option value="a">Rotura de fibras musculares</option>
+<option value="b">Moretón</option>
+<option value="c">Esguince</option>
+<option value="d">Fractura</option>
+</select>
+</td>
+</tr>
+
+<tr>
+<td>Hematoma</td>
+<td>
+<select id="q8">
+<option value="">Selecciona...</option>
+<option value="a">Salida de articulación</option>
+<option value="b">Acumulación de sangre bajo la piel</option>
+<option value="c">Rotura muscular</option>
+<option value="d">Tendinitis</option>
+</select>
+</td>
+</tr>
+
+<tr>
+<td>Calentamiento</td>
+<td>
+<select id="q9">
+<option value="">Selecciona...</option>
+<option value="a">Actividad para prevenir lesiones</option>
+<option value="b">Tipo de lesión</option>
+<option value="c">Fractura</option>
+<option value="d">Medicamento</option>
+</select>
+</td>
+</tr>
+
+<tr>
+<td>Reposo</td>
+<td>
+<select id="q10">
+<option value="">Selecciona...</option>
+<option value="a">Forma de prevenir lesiones</option>
+<option value="b">Parte del cuerpo</option>
+<option value="c">Medida recomendada después de una lesión</option>
+<option value="d">Tipo de músculo</option>
+</select>
+</td>
+</tr>
+
+</table>
+
+<button onclick="calificar()">Finalizar Examen</button>
+
+<div id="resultado"></div>
+
+</div>
+
+<script>
+
+let terminado=false;
+
+function calificar(){
+
+if(terminado) return;
+
+const respuestas={
+q1:"a",
+q2:"b",
+q3:"b",
+q4:"a",
+q5:"a",
+q6:"b",
+q7:"a",
+q8:"b",
+q9:"a",
+q10:"c"
+};
+
+const nombres={
+q1:"Esguince",
+q2:"Fractura",
+q3:"Luxación",
+q4:"Contusión",
+q5:"Tendinitis",
+q6:"Calambre",
+q7:"Desgarro",
+q8:"Hematoma",
+q9:"Calentamiento",
+q10:"Reposo"
+};
+
+let correctas=0;
+let retro="";
+
+for(let pregunta in respuestas){
+
+let seleccion=document.getElementById(pregunta).value;
+
+if(seleccion===respuestas[pregunta]){
+
+correctas++;
+
+retro+=`<p class="correcto">✅ ${nombres[pregunta]}: Correcto</p>`;
+
+}else{
+
+retro+=`<p class="incorrecto">❌ ${nombres[pregunta]}: Incorrecto</p>`;
+
+}
+
+}
+
+let puntos=correctas*3;
+let incorrectas=10-correctas;
+let porcentaje=(puntos/30)*100;
+
+document.getElementById("resultado").style.display="block";
+
+document.getElementById("resultado").innerHTML=`
+
+<h2>📊 Resultados</h2>
+
+<p><strong>Respuestas correctas:</strong> ${correctas}</p>
+
+<p><strong>Respuestas incorrectas:</strong> ${incorrectas}</p>
+
+<p><strong>Calificación:</strong> ${puntos} / 30 puntos</p>
+
+<p><strong>Porcentaje:</strong> ${porcentaje.toFixed(1)}%</p>
+
+<hr>
+
+<h3>Retroalimentación</h3>
+
+${retro}
+
+`;
+
+document.querySelectorAll("select").forEach(s=>s.disabled=true);
+document.querySelector("button").disabled=true;
+
+terminado=true;
+
+}
+
+</script>
+
+</body>
+</html>
